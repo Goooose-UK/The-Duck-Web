@@ -58,14 +58,14 @@
           <circle cx="10.8" cy="10.8" r="6.8"></circle>
           <path d="m16 16 4.3 4.3"></path>
         </svg>
-        <input id="query" type="search" placeholder="Search the web..." aria-label="Search the web" required>
+        <input id="query" type="search" placeholder="Search or enter a website..." aria-label="Search or enter a website" required>
         <select id="engine" aria-label="Search engine">
           <option value="duckduckgo">DuckDuckGo</option>
           <option value="google">Google</option>
           <option value="bing">Bing</option>
           <option value="yahoo">Yahoo</option>
         </select>
-        <button class="search-button" type="submit">Search</button>
+        <button class="search-button" type="submit">Go</button>
       </form>
 
       <section class="ai-section">
@@ -98,7 +98,9 @@
       <nav class="credit-links" aria-label="Project links">
         <a href="https://github.com/Goooose-UK/The-Duck-Web" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.youtube.com/@Ducks_UK" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://github.com/WaterFowl-Studio" target="_blank" rel="noopener noreferrer">WaterFowl Studios</a>
+  
+1000
+      <a href="https://github.com/WaterFowl-Studio" target="_blank" rel="noopener noreferrer">WaterFowl Studios</a>
       </nav>
     </footer>
   </main>
@@ -124,7 +126,7 @@
       <label class="setting">
         <span class="setting-copy">
           <strong>Search engine</strong>
-          <small>Choose where your searches go.</small>
+          <small>Choose where searches go when you enter search terms.</small>
         </span>
         <select id="settingsEngine">
           <option value="duckduckgo">DuckDuckGo</option>
@@ -204,7 +206,9 @@
         <button class="button button-secondary" id="clearBackground" type="button">Remove background</button>
       </section>
 
-      <p class="storage-note">Settings, bookmarks, quick links, and backgrounds are saved in this browser.</p>
+      <p class="storage-note">Settings, bookma
+1000
+rks, quick links, and backgrounds are saved in this browser.</p>
       <button class="reset-button" id="resetAll" type="button">Reset all settings and saved data</button>
     </div>
   </dialog>
@@ -274,14 +278,24 @@
       }
     }
 
-    function escapeAttribute(value) {
-      return String(value).replace(/[&"'<>]/g, character => ({
-        "&": "&amp;",
-        '"': "&quot;",
-        "'": "&#39;",
-        "<": "&lt;",
-        ">": "&gt;"
-      })[character]);
+    function getDirectUrl(input) {
+      const value = input.trim();
+
+      // A full web address, or a host with a path, query, or fragment.
+      if (/^(https?:\/\/|www\.)/i.test(value)) {
+        const address = value.startsWith("www.") ? `https://${value}` : value;
+        return validWebUrl(address);
+      }
+
+      // Treat a dotted hostname such as time.is as a website, not a search.
+      // Spaces are excluded so phrases like "weather in Paris" remain searches.
+      const looksLikeDomain =
+        !/\s/.test(value) &&
+        /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+(?:\:\d+)?(?:[/?#].*)?$/i.test(value);
+
+      if (looksLikeDomain) return validWebUrl(`https://${value}`);
+
+      return null;
     }
 
     function renderBookmarks() {
@@ -315,7 +329,9 @@
         name.className = "bookmark-name";
         name.textContent = bookmark.name;
 
-        link.append(mark, name);
+    
+1000
+    link.append(mark, name);
 
         const remove = document.createElement("button");
         remove.className = "remove-bookmark";
@@ -380,7 +396,7 @@
       $("#settingsAI").value = url;
     }
 
-    function renderEditor() {
+    function renderQuickLinkEditor() {
       const container = $("#quickEditorList");
       container.replaceChildren();
 
@@ -406,15 +422,15 @@
         remove.textContent = "×";
         remove.setAttribute("aria-label", `Delete ${item.name}`);
 
-        function updateName() {
+        nameInput.addEventListener("change", () => {
           const links = getList("quickLinks");
           if (!links[index]) return;
           links[index].name = nameInput.value.trim() || "Untitled";
           save("quickLinks", links);
           renderQuickLinks();
-        }
+        });
 
-        function updateUrl() {
+        urlInput.addEventListener("change", () => {
           const safeUrl = validWebUrl(urlInput.value);
           if (!safeUrl) {
             alert("Enter a URL beginning with https:// or http://");
@@ -428,21 +444,20 @@
           urlInput.value = safeUrl;
           save("quickLinks", links);
           renderQuickLinks();
-        }
-
-        nameInput.addEventListener("change", updateName);
-        urlInput.addEventListener("change", updateUrl);
+        });
 
         remove.addEventListener("click", () => {
           const links = getList("quickLinks");
           links.splice(index, 1);
           save("quickLinks", links);
-          renderEditor();
+          renderQuickLinkEditor();
           renderQuickLinks();
         });
 
         row.append(nameInput, urlInput, remove);
-        container.append(row);
+        
+1000
+container.append(row);
       });
     }
 
@@ -454,7 +469,6 @@
 
       $("#siteTitle").textContent = title;
       $("#brandName").textContent = title;
-
       document.documentElement.style.setProperty("--title-color", titleColor);
       document.documentElement.style.setProperty("--accent", accentColor);
       document.documentElement.style.setProperty("--accent-strong", accentColor);
@@ -471,8 +485,8 @@
 
     const engine = $("#engine");
     const settingsEngine = $("#settingsEngine");
-    const storedEngine = load("engine", DEFAULTS.engine);
-    engine.value = searchUrls[storedEngine] ? storedEngine : DEFAULTS.engine;
+    const savedEngine = load("engine", DEFAULTS.engine);
+    engine.value = searchUrls[savedEngine] ? savedEngine : DEFAULTS.engine;
     settingsEngine.value = engine.value;
 
     engine.addEventListener("change", () => {
@@ -487,11 +501,19 @@
 
     $("#searchForm").addEventListener("submit", event => {
       event.preventDefault();
+
       const query = $("#query").value.trim();
       if (!query) return;
 
-      const makeSearchUrl = searchUrls[engine.value] || searchUrls.duckduckgo;
-      window.location.href = makeSearchUrl(query);
+      const directUrl = getDirectUrl(query);
+
+      if (directUrl) {
+        window.location.href = directUrl;
+        return;
+      }
+
+      const search = searchUrls[engine.value] || searchUrls.duckduckgo;
+      window.location.href = search(query);
     });
 
     $("#settingsAI").addEventListener("change", event => {
@@ -523,7 +545,7 @@
       const links = getList("quickLinks");
       links.push({ name: "New link", url: "https://example.com/" });
       save("quickLinks", links);
-      renderEditor();
+      renderQuickLinkEditor();
       renderQuickLinks();
     });
 
@@ -536,7 +558,6 @@
     });
 
     const dialog = $("#settingsDialog");
-
     $("#openSettings").addEventListener("click", () => dialog.showModal());
     $("#closeSettings").addEventListener("click", () => dialog.close());
 
@@ -566,7 +587,9 @@
     });
 
     function applyBackground(dataUrl, type) {
-      document.body.style.backgroundImage = "";
+      document.body.style.backgroundImage = 
+1000
+"";
       $("#backgroundVideo")?.remove();
 
       if (type.startsWith("video/")) {
@@ -594,15 +617,12 @@
       }
 
       const reader = new FileReader();
-
       reader.onload = () => {
         const background = { dataUrl: reader.result, type: file.type };
-
         if (save("background", background)) {
           applyBackground(background.dataUrl, background.type);
         }
       };
-
       reader.onerror = () => alert("Could not read that background file.");
       reader.readAsDataURL(file);
     });
@@ -626,7 +646,7 @@
 
     renderBookmarks();
     renderQuickLinks();
-    renderEditor();
+    renderQuickLinkEditor();
     renderAIButton();
     applyCustomization();
 
