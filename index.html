@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>THE DUCK WEB</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --panel: rgba(16, 24, 39, .89);
+      --soft: rgba(255, 255, 255, .09);
+      --text: #f7f8fc;
+      --muted: #b8c1d1;
+      --accent: #ffd84d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: #101827 center / cover fixed no-repeat;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, #060c18b8, #060c1866);
+    }
+
+    button, input, select { font: inherit; }
+    button, select, input[type="file"] { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    aside {
+      width: 250px;
+      flex: 0 0 250px;
+      padding: 24px 16px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border-right: 1px solid #ffffff20;
+    }
+
+    .brand {
+      margin: 0 0 5px;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .side-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .bookmark-list { display: grid; gap: 8px; }
+
+    .bookmark {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--soft);
+      overflow-wrap: anywhere;
+    }
+
+    .bookmark a { flex: 1; }
+
+    .remove {
+      border: 0;
+      padding: 2px 6px;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    main {
+      width: min(100%, 950px);
+      margin: auto;
+      padding: 28px 24px;
+    }
+
+    header { display: flex; justify-content: flex-end; }
+
+    .button, .icon-button {
+      border: 1px solid #ffffff2b;
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text);
+      background: var(--panel);
+    }
+
+    .button:hover, .icon-button:hover { border-color: var(--accent); }
+
+    .hero {
+      margin: clamp(50px, 12vh, 120px) 0 28px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 4.6rem);
+      letter-spacing: .04em;
+    }
+
+    .tagline { margin: 5px 0 24px; color: var(--muted); }
+
+    .search {
+      display: flex;
+      max-width: 700px;
+      margin: auto;
+      padding: 7px;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid #ffffff30;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px #0004;
+    }
+
+    .search input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      outline: 0;
+    }
+
+    select, .search button {
+      padding: 10px 12px;
+      color: var(--text);
+      background: #263247;
+      border: 1px solid #ffffff20;
+      border-radius: 10px;
+    }
+
+    .search button {
+      color: #181818;
+      font-weight: 700;
+      background: var(--accent);
+      border: 0;
+    }
+
+    .section-title { margin: 28px 0 12px; }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+    }
+
+    .tile {
+      display: block;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid #ffffff1e;
+      border-radius: 14px;
+    }
+
+    .tile:hover { border-color: var(--accent); }
+    .tile strong { display: block; }
+    .tile span { color: var(--muted); font-size: .88rem; }
+
+    .add-bookmark {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .add-bookmark input, .settings input[type="text"], .settings input[type="url"] {
+      min-width: 0;
+      padding: 10px;
+      color: var(--text);
+      background: #263247;
+      border: 1px solid #ffffff25;
+      border-radius: 9px;
+    }
+
+    .add-bookmark input { flex: 1 1 130px; }
+
+    footer {
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    dialog {
+      width: min(92vw, 500px);
+      max-height: 85vh;
+      padding: 22px;
+      color: var(--text);
+      background: #151f30;
+      border: 1px solid #ffffff30;
+      border-radius: 16px;
+    }
+
+    dialog::backdrop { background: #0009; }
+    dialog h2 { margin-top: 0; }
+    .settings { display: grid; gap: 15px; }
+    .settings label { display: grid; gap: 6px; }
+    .settings .file-label { color: var(--muted); font-size: .9rem; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+    .hint { color: var(--muted); font-size: .85rem; }
+
+    @media (max-width: 650px) {
+      .layout { display: block; }
+      aside { width: 100%; border-right: 0; border-bottom: 1px solid #ffffff20; }
+      .bookmark-list { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+      main { padding: 20px 14px; }
+      .search { flex-wrap: wrap; }
+      .search input { flex-basis: 100%; }
+      .search select, .search button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <h2 class="brand">🦆 THE DUCK WEB</h2>
+      <p class="side-note">Your bookmarks</p>
+      <div class="bookmark-list" id="bookmarkList"></div>
+
+      <form class="add-bookmark" id="bookmarkForm">
+        <input id="bookmarkName" type="text" placeholder="Bookmark name" aria-label="Bookmark name" required>
+        <input id="bookmarkUrl" type="url" placeholder="https://example.com" aria-label="Bookmark URL" required>
+        <button class="button" type="submit">Add bookmark</button>
+      </form>
+    </aside>
+
+    <main>
+      <header>
+        <button class="icon-button" id="openSettings" type="button" aria-label="Open settings">⚙️ Settings</button>
+      </header>
+
+      <section class="hero">
+        <h1>THE DUCK WEB</h1>
+        <p class="tagline">A quacking good place to start browsing.</p>
+
+        <form class="search" id="searchForm">
+          <input id="query" type="search" placeholder="Search the web…" aria-label="Search the web" required>
+          <select id="engine" aria-label="Search engine">
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="google">Google</option>
+            <option value="bing">Bing</option>
+            <option value="yahoo">Yahoo</option>
+          </select>
+          <button type="submit">Search</button>
+        </form>
+      </section>
+
+      <section>
+        <h2 class="section-title">AI shortcuts</h2>
+        <div class="tiles">
+          <a class="tile" href="https://deepai.org/chat" target="_blank" rel="noopener noreferrer">
+            <strong>DeepAI Chat</strong><span>deepai.org/chat</span>
+          </a>
+          <a class="tile" href="https://duck.ai/" target="_blank" rel="noopener noreferrer">
+            <strong>Duck.ai</strong><span>duck.ai</span>
+          </a>
+          <a class="tile" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+            <strong>ChatGPT</strong><span>chatgpt.com</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>Thanks to Ducks_UK for creating this and Rufus for Beta Testing</footer>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog">
+    <h2>⚙️ Settings</h2>
+    <div class="settings">
+      <label>
+        Default search engine
+        <select id="settingsEngine">
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+          <option value="yahoo">Yahoo</option>
+        </select>
+      </label>
+
+      <label>
+        Background image, GIF, or video
+        <input id="backgroundFile" type="file" accept="image/*,image/gif,video/*">
+        <span class="file-label">The selected background is stored locally in this browser.</span>
+      </label>
+
+      <button class="button" id="clearBackground" type="button">Clear background</button>
+      <p class="hint">Your bookmarks, search engine, and background are saved on this device.</p>
+    </div>
+
+    <div class="dialog-actions">
+      <button class="button" id="closeSettings" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    const searchUrls = {
+      duckduckgo: query =>
+        `https://safe.duckduckgo.com/?ia=web&origin=funnel_home_website&t=h_&q=${encodeURIComponent(query)}&kp=1`,
+      google: query =>
+        `https://www.google.com/search?q=${encodeURIComponent(query)}`,
+      bing: query =>
+        `https://www.bing.com/search?q=${encodeURIComponent(query)}`,
+      yahoo: query =>
+        `https://search.yahoo.com/search?p=${encodeURIComponent(query)}`
+    };
+
+    const defaultBookmarks = [
+      { name: "Google", url: "https://www.google.com/" },
+      { name: "YouTube", url: "https://www.youtube.com/" }
+    ];
+
+    const $ = selector => document.querySelector(selector);
+    const engineSelect = $("#engine");
+    const settingsEngine = $("#settingsEngine");
+    const dialog = $("#settingsDialog");
+
+    function readStorage(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch {
+        return fallback;
+      }
+    }
+
+    function save(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        alert("Could not save this setting. The browser may be out of local storage space.");
+        return false;
+      }
+    }
+
+    function loadBookmarks() {
+      const bookmarks = readStorage("duckweb-bookmarks", defaultBookmarks);
+      return Array.isArray(bookmarks) ? bookmarks : defaultBookmarks;
+    }
+
+    function renderBookmarks() {
+      const list = $("#bookmarkList");
+      list.replaceChildren();
+
+      loadBookmarks().forEach((bookmark, index) => {
+        const row = document.createElement("div");
+        row.className = "bookmark";
+
+        const link = document.createElement("a");
+        link.href = bookmark.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = bookmark.name;
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove";
+        remove.textContent = "✕";
+        remove.setAttribute("aria-label", `Remove ${bookmark.name}`);
+        remove.addEventListener("click", () => {
+          const bookmarks = loadBookmarks();
+          bookmarks.splice(index, 1);
+          save("duckweb-bookmarks", bookmarks);
+          renderBookmarks();
+        });
+
+        row.append(link, remove);
+        list.append(row);
+      });
+    }
+
+    const savedEngine = localStorage.getItem("duckweb-engine") || "duckduckgo";
+    engineSelect.value = searchUrls[savedEngine] ? savedEngine : "duckduckgo";
+    settingsEngine.value = engineSelect.value;
+
+    engineSelect.addEventListener("change", () => {
+      localStorage.setItem("duckweb-engine", engineSelect.value);
+    });
+
+    $("#searchForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const query = $("#query").value.trim();
+      if (!query) return;
+
+      const makeSearchUrl = searchUrls[engineSelect.value] || searchUrls.duckduckgo;
+      window.location.href = makeSearchUrl(query);
+    });
+
+    $("#bookmarkForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = $("#bookmarkName").value.trim();
+      let url = $("#bookmarkUrl").value.trim();
+      if (!name || !url) return;
+
+      try {
+        const parsedUrl = new URL(url);
+        if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+          alert("Please use an http or https URL.");
+          return;
+        }
+        url = parsedUrl.href;
+      } catch {
+        alert("Please enter a valid URL beginning with https:// or http://");
+        return;
+      }
+
+      const bookmarks = loadBookmarks();
+      bookmarks.push({ name, url });
+      if (save("duckweb-bookmarks", bookmarks)) {
+        $("#bookmarkForm").reset();
+        renderBookmarks();
+      }
+    });
+
+    $("#openSettings").addEventListener("click", () => {
+      settingsEngine.value = engineSelect.value;
+      dialog.showModal();
+    });
+
+    $("#closeSettings").addEventListener("click", () => dialog.close());
+
+    settingsEngine.addEventListener("change", () => {
+      engineSelect.value = settingsEngine.value;
+      localStorage.setItem("duckweb-engine", settingsEngine.value);
+    });
+
+    function applyBackground(dataUrl, type) {
+      document.body.style.backgroundImage = "";
+      const oldVideo = document.querySelector("#backgroundVideo");
+      if (oldVideo) oldVideo.remove();
+
+      if (type.startsWith("video/")) {
+        const video = document.createElement("video");
+        video.id = "backgroundVideo";
+        video.src = dataUrl;
+        video.autoplay = true;
+        video.loop = true;
+        video.muted = true;
+        video.playsInline = true;
+        Object.assign(video.style, {
+          position: "fixed",
+          inset: "0",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          zIndex: "-2"
+        });
+        document.body.prepend(video);
+      } else {
+        document.body.style.backgroundImage = `url("${dataUrl}")`;
+      }
+    }
+
+    $("#backgroundFile").addEventListener("change", event => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) {
+        alert("Choose an image, GIF, or video file.");
+        event.target.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        if (save("duckweb-background", { dataUrl, type: file.type })) {
+          applyBackground(dataUrl, file.type);
+        }
+      };
+      reader.onerror = () => alert("Could not read that background file.");
+      reader.readAsDataURL(file);
+    });
+
+    $("#clearBackground").addEventListener("click", () => {
+      localStorage.removeItem("duckweb-background");
+      document.body.style.backgroundImage = "";
+      const video = document.querySelector("#backgroundVideo");
+      if (video) video.remove();
+      $("#backgroundFile").value = "";
+    });
+
+    const savedBackground = readStorage("duckweb-background", null);
+    if (savedBackground?.dataUrl && savedBackground?.type) {
+      applyBackground(savedBackground.dataUrl, savedBackground.type);
+    }
+
+    renderBookmarks();
+  </script>
+</body>
+</html>
