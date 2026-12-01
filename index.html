@@ -8,93 +8,100 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar sidebar-open" id="sidebar" aria-label="Bookmarks">
-      <div class="sidebar-header">
-        <a class="brand" href="#" aria-label="Home">
-          <span class="brand-mark">DW</span>
-          <span class="brand-name" id="brandName">THE DUCK WEB</span>
+  <aside class="sidebar sidebar-open" id="sidebar" aria-label="Bookmarks">
+    <div class="sidebar-header">
+      <a class="brand" href="#" aria-label="Home">
+        <span class="brand-mark">DW</span>
+        <span id="brandName">THE DUCK WEB</span>
+      </a>
+      <button class="icon-button close-sidebar" id="closeSidebar" type="button" aria-label="Close bookmarks">×</button>
+    </div>
+
+    <div class="sidebar-content">
+      <div class="sidebar-title-row">
+        <h2>Bookmarks</h2>
+        <span class="bookmark-count" id="bookmarkCount">0</span>
+      </div>
+
+      <div class="bookmark-list" id="bookmarkList"></div>
+
+      <form class="bookmark-form" id="bookmarkForm">
+        <label for="bookmarkName">Add a bookmark</label>
+        <input id="bookmarkName" type="text" placeholder="Name" required>
+        <input id="bookmarkUrl" type="url" placeholder="https://example.com" required>
+        <button class="button button-secondary" type="submit">Add bookmark</button>
+      </form>
+    </div>
+
+    <div class="sidebar-footer">Saved on this device</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-button" id="openSidebar" type="button" aria-label="Open bookmarks" title="Open bookmarks">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5h16M4 12h16M4 19h16"></path>
+        </svg>
+      </button>
+      <span class="topbar-label">A better place to start</span>
+    </header>
+
+    <section class="home">
+      <div class="intro">
+        <span class="eyebrow">YOUR PERSONAL START PAGE</span>
+        <h1 id="siteTitle">THE DUCK WEB</h1>
+        <p>Search the web your way.</p>
+      </div>
+
+      <form class="search-form" id="searchForm">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.3 4.3"></path>
+        </svg>
+        <input id="query" type="search" placeholder="Search the web..." aria-label="Search the web" required>
+        <select id="engine" aria-label="Search engine">
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+          <option value="yahoo">Yahoo</option>
+        </select>
+        <button class="search-button" type="submit">Search</button>
+      </form>
+
+      <section class="ai-section">
+        <div class="section-heading">
+          <h2>AI assistant</h2>
+          <span>Choose a service in Settings</span>
+        </div>
+
+        <a class="ai-button" id="aiButton" href="https://deepai.org/chat" target="_blank" rel="noopener noreferrer">
+          <span class="ai-icon">AI</span>
+          <span class="ai-button-copy">
+            <strong id="aiButtonName">DeepAI Chat</strong>
+            <small id="aiButtonHost">deepai.org</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <button class="icon-button close-sidebar" id="closeSidebar" type="button" aria-label="Close bookmarks">×</button>
-      </div>
-
-      <div class="sidebar-content">
-        <div class="sidebar-title-row">
-          <h2>Bookmarks</h2>
-          <span class="bookmark-count" id="bookmarkCount">0</span>
-        </div>
-        <div class="bookmark-list" id="bookmarkList"></div>
-
-        <form class="bookmark-form" id="bookmarkForm">
-          <label for="bookmarkName">Add a bookmark</label>
-          <input id="bookmarkName" type="text" placeholder="Name" required>
-          <input id="bookmarkUrl" type="url" placeholder="https://example.com" required>
-          <button class="button button-secondary" type="submit">Add bookmark</button>
-        </form>
-      </div>
-
-      <div class="sidebar-footer">Saved on this device</div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <button class="icon-button" id="openSidebar" type="button" aria-label="Open bookmarks" title="Open bookmarks">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 5h16M4 12h16M4 19h16"></path>
-          </svg>
-        </button>
-        <span class="topbar-label">A better place to start</span>
-      </header>
-
-      <section class="home">
-        <div class="intro">
-          <span class="eyebrow">YOUR PERSONAL START PAGE</span>
-          <h1 id="siteTitle">THE DUCK WEB</h1>
-          <p>Search the web your way.</p>
-        </div>
-
-        <form class="search-form" id="searchForm">
-          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10.8" cy="10.8" r="6.8"></circle>
-            <path d="m16 16 4.3 4.3"></path>
-          </svg>
-          <input id="query" type="search" placeholder="Search the web..." aria-label="Search the web" required>
-          <select id="engine" aria-label="Search engine">
-            <option value="duckduckgo">DuckDuckGo</option>
-            <option value="google">Google</option>
-            <option value="bing">Bing</option>
-            <option value="yahoo">Yahoo</option>
-          </select>
-          <button class="search-button" type="submit">Search</button>
-        </form>
-
-        <section class="ai-section">
-          <div class="section-heading">
-            <h2>AI assistant</h2>
-            <span>Choose a service</span>
-          </div>
-          <div class="ai-link-list" id="aiLinkList"></div>
-        </section>
-
-        <section class="quick-links">
-          <div class="section-heading">
-            <h2>Quick links</h2>
-            <span>Your frequently used sites</span>
-          </div>
-          <div class="quick-link-grid" id="quickLinkGrid"></div>
-        </section>
       </section>
 
-      <footer>
-        <span>Thanks to Ducks_UK for creating this and Rufus for Beta Testing</span>
-        <nav class="credit-links" aria-label="Project links">
-          <a href="https://github.com/Goooose-UK/The-Duck-Web" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.youtube.com/@Ducks_UK" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a href="https://github.com/WaterFowl-Studio" target="_blank" rel="noopener noreferrer">WaterFowl Studios</a>
-        </nav>
-      </footer>
-    </main>
-  </div>
+      <section class="quick-links">
+        <div class="section-heading">
+          <h2>Quick links</h2>
+          <span>Your frequently used sites</span>
+        </div>
+        <div class="quick-link-grid" id="quickLinkGrid"></div>
+      </section>
+    </section>
+
+    <footer>
+      <span>Thanks to Ducks_UK for creating this and Rufus for Beta Testing</span>
+      <nav class="credit-links" aria-label="Project links">
+        <a href="https://github.com/Goooose-UK/The-Duck-Web" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.youtube.com/@Ducks_UK" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://github.com/WaterFowl-Studio" target="_blank" rel="noopener noreferrer">WaterFowl Studios</a>
+      </nav>
+    </footer>
+  </main>
 
   <button class="settings-fab" id="openSettings" type="button" aria-label="Open settings">
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -115,7 +122,10 @@
 
     <div class="settings-content">
       <label class="setting">
-        <span class="setting-copy"><strong>Search engine</strong><small>Choose where your searches go.</small></span>
+        <span class="setting-copy">
+          <strong>Search engine</strong>
+          <small>Choose where your searches go.</small>
+        </span>
         <select id="settingsEngine">
           <option value="duckduckgo">DuckDuckGo</option>
           <option value="google">Google</option>
@@ -124,17 +134,24 @@
         </select>
       </label>
 
-      <section class="editor-section">
-        <div class="editor-heading">
-          <span><strong>AI links</strong><small>Manage options shown in the AI section.</small></span>
-          <button class="button button-secondary" id="addAI" type="button">Add AI</button>
-        </div>
-        <div class="editor-list" id="aiEditorList"></div>
-      </section>
+      <label class="setting">
+        <span class="setting-copy">
+          <strong>AI assistant</strong>
+          <small>Choose which service the AI button opens.</small>
+        </span>
+        <select id="settingsAI">
+          <option value="https://deepai.org/chat">DeepAI Chat</option>
+          <option value="https://duck.ai/">Duck.ai</option>
+          <option value="https://chatgpt.com/">ChatGPT</option>
+        </select>
+      </label>
 
       <section class="editor-section">
         <div class="editor-heading">
-          <span><strong>Quick links</strong><small>Manage the links on your start page.</small></span>
+          <span>
+            <strong>Quick links</strong>
+            <small>Add, edit, or delete links on your start page.</small>
+          </span>
           <button class="button button-secondary" id="addQuickLink" type="button">Add link</button>
         </div>
         <div class="editor-list" id="quickEditorList"></div>
@@ -142,19 +159,28 @@
 
       <section class="editor-section">
         <div class="editor-heading">
-          <span><strong>Logo and title</strong><small>Customize the main heading and sidebar logo.</small></span>
+          <span>
+            <strong>Logo and title</strong>
+            <small>Customize the main title and sidebar logo.</small>
+          </span>
         </div>
-        <label class="field-label">Text
+
+        <label class="field-label">
+          Text
           <input id="titleText" type="text" maxlength="32" placeholder="THE DUCK WEB">
         </label>
+
         <div class="color-font-row">
-          <label class="field-label">Text color
+          <label class="field-label">
+            Text color
             <input id="titleColor" type="color" value="#f4f6fb">
           </label>
-          <label class="field-label">Accent color
+          <label class="field-label">
+            Accent color
             <input id="accentColor" type="color" value="#d9bc70">
           </label>
-          <label class="field-label">Font
+          <label class="field-label">
+            Font
             <select id="titleFont">
               <option value="system">System</option>
               <option value="Arial">Arial</option>
@@ -169,14 +195,17 @@
 
       <section class="editor-section background-setting">
         <div class="editor-heading">
-          <span><strong>Background</strong><small>Choose an image, GIF, or video from your device.</small></span>
+          <span>
+            <strong>Background</strong>
+            <small>Choose an image, GIF, or video from your device.</small>
+          </span>
         </div>
         <input id="backgroundFile" type="file" accept="image/*,video/*">
         <button class="button button-secondary" id="clearBackground" type="button">Remove background</button>
       </section>
 
-      <p class="storage-note">Your settings, bookmarks, and background are stored locally in this browser.</p>
-      <button class="button reset-button" id="resetAll" type="button">Reset all settings and saved data</button>
+      <p class="storage-note">Settings, bookmarks, quick links, and backgrounds are saved in this browser.</p>
+      <button class="reset-button" id="resetAll" type="button">Reset all settings and saved data</button>
     </div>
   </dialog>
 
@@ -190,16 +219,18 @@
         { name: "Wikipedia", url: "https://www.wikipedia.org/" },
         { name: "Reddit", url: "https://www.reddit.com/" }
       ],
-      aiLinks: [
-        { name: "DeepAI Chat", url: "https://deepai.org/chat" },
-        { name: "Duck.ai", url: "https://duck.ai/" },
-        { name: "ChatGPT", url: "https://chatgpt.com/" }
-      ],
       engine: "duckduckgo",
+      ai: "https://deepai.org/chat",
       title: "THE DUCK WEB",
       titleColor: "#f4f6fb",
       accentColor: "#d9bc70",
       titleFont: "system"
+    };
+
+    const AI_SERVICES = {
+      "https://deepai.org/chat": { name: "DeepAI Chat", host: "deepai.org" },
+      "https://duck.ai/": { name: "Duck.ai", host: "duck.ai" },
+      "https://chatgpt.com/": { name: "ChatGPT", host: "chatgpt.com" }
     };
 
     const searchUrls = {
@@ -212,8 +243,8 @@
 
     function load(key, fallback) {
       try {
-        const value = localStorage.getItem("duckweb-" + key);
-        return value === null ? fallback : JSON.parse(value);
+        const stored = localStorage.getItem("duckweb-" + key);
+        return stored === null ? fallback : JSON.parse(stored);
       } catch {
         return fallback;
       }
@@ -243,15 +274,19 @@
       }
     }
 
-    function escapeAttr(value) {
-      return String(value).replace(/[&"'<>]/g, char => ({
-        "&": "&amp;", '"': "&quot;", "'": "&#39;", "<": "&lt;", ">": "&gt;"
-      }[char]));
+    function escapeAttribute(value) {
+      return String(value).replace(/[&"'<>]/g, character => ({
+        "&": "&amp;",
+        '"': "&quot;",
+        "'": "&#39;",
+        "<": "&lt;",
+        ">": "&gt;"
+      })[character]);
     }
 
     function renderBookmarks() {
-      const list = $("#bookmarkList");
       const bookmarks = getList("bookmarks");
+      const list = $("#bookmarkList");
       list.replaceChildren();
       $("#bookmarkCount").textContent = bookmarks.length;
 
@@ -262,23 +297,23 @@
         list.append(empty);
       }
 
-      bookmarks.forEach((item, index) => {
+      bookmarks.forEach((bookmark, index) => {
         const row = document.createElement("div");
         row.className = "bookmark-item";
 
         const link = document.createElement("a");
         link.className = "bookmark-link";
-        link.href = item.url;
+        link.href = bookmark.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
         const mark = document.createElement("span");
         mark.className = "bookmark-mark";
-        mark.textContent = (item.name || "?").charAt(0).toUpperCase();
+        mark.textContent = (bookmark.name || "?").charAt(0).toUpperCase();
 
         const name = document.createElement("span");
         name.className = "bookmark-name";
-        name.textContent = item.name;
+        name.textContent = bookmark.name;
 
         link.append(mark, name);
 
@@ -286,7 +321,7 @@
         remove.className = "remove-bookmark";
         remove.type = "button";
         remove.textContent = "×";
-        remove.setAttribute("aria-label", `Remove ${item.name}`);
+        remove.setAttribute("aria-label", `Remove ${bookmark.name}`);
         remove.addEventListener("click", () => {
           const updated = getList("bookmarks");
           updated.splice(index, 1);
@@ -315,11 +350,15 @@
         icon.textContent = (item.name || "?").charAt(0).toUpperCase();
 
         const description = document.createElement("span");
-        const strong = document.createElement("strong");
-        strong.textContent = item.name;
-        const small = document.createElement("small");
-        small.textContent = new URL(item.url).hostname;
-        description.append(strong, small);
+        description.className = "quick-link-description";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const host = document.createElement("small");
+        host.textContent = new URL(item.url).hostname;
+
+        description.append(name, host);
 
         const external = document.createElement("span");
         external.className = "external";
@@ -330,124 +369,110 @@
       });
     }
 
-    function renderAILinks() {
-      const list = $("#aiLinkList");
-      list.replaceChildren();
+    function renderAIButton() {
+      let url = load("ai", DEFAULTS.ai);
+      if (!AI_SERVICES[url]) url = DEFAULTS.ai;
 
-      getList("aiLinks").forEach(item => {
-        const link = document.createElement("a");
-        link.className = "ai-button";
-        link.href = item.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-
-        const icon = document.createElement("span");
-        icon.className = "ai-icon";
-        icon.textContent = "AI";
-
-        const text = document.createElement("span");
-        text.className = "ai-button-copy";
-        const name = document.createElement("strong");
-        name.textContent = item.name;
-        const host = document.createElement("small");
-        host.textContent = new URL(item.url).hostname;
-        text.append(name, host);
-
-        const arrow = document.createElement("span");
-        arrow.className = "arrow";
-        arrow.textContent = "↗";
-
-        link.append(icon, text, arrow);
-        list.append(link);
-      });
+      const service = AI_SERVICES[url];
+      $("#aiButton").href = url;
+      $("#aiButtonName").textContent = service.name;
+      $("#aiButtonHost").textContent = service.host;
+      $("#settingsAI").value = url;
     }
 
-    function renderEditor(key, containerSelector, label) {
-      const container = $(containerSelector);
+    function renderEditor() {
+      const container = $("#quickEditorList");
       container.replaceChildren();
 
-      getList(key).forEach((item, index) => {
+      getList("quickLinks").forEach((item, index) => {
         const row = document.createElement("div");
         row.className = "editor-row";
-        row.innerHTML = `
-          <input type="text" aria-label="${label} name" value="${escapeAttr(item.name)}" placeholder="Name">
-          <input type="url" aria-label="${label} URL" value="${escapeAttr(item.url)}" placeholder="https://example.com">
-          <button class="remove-editor-item" type="button" aria-label="Delete ${label}">×</button>
-        `;
 
-        const [nameInput, urlInput, deleteButton] = row.querySelectorAll("input,button");
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.value = item.name;
+        nameInput.placeholder = "Name";
+        nameInput.setAttribute("aria-label", "Quick link name");
 
-        function update() {
-          const entries = getList(key);
-          if (!entries[index]) return;
-          entries[index] = { name: nameInput.value.trim(), url: urlInput.value.trim() };
-          save(key, entries);
-          if (key === "quickLinks") renderQuickLinks();
-          if (key === "aiLinks") renderAILinks();
+        const urlInput = document.createElement("input");
+        urlInput.type = "url";
+        urlInput.value = item.url;
+        urlInput.placeholder = "https://example.com";
+        urlInput.setAttribute("aria-label", "Quick link URL");
+
+        const remove = document.createElement("button");
+        remove.className = "remove-editor-item";
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", `Delete ${item.name}`);
+
+        function updateName() {
+          const links = getList("quickLinks");
+          if (!links[index]) return;
+          links[index].name = nameInput.value.trim() || "Untitled";
+          save("quickLinks", links);
+          renderQuickLinks();
         }
 
-        nameInput.addEventListener("change", update);
-        urlInput.addEventListener("change", () => {
+        function updateUrl() {
           const safeUrl = validWebUrl(urlInput.value);
           if (!safeUrl) {
             alert("Enter a URL beginning with https:// or http://");
             urlInput.value = item.url;
             return;
           }
+
+          const links = getList("quickLinks");
+          if (!links[index]) return;
+          links[index].url = safeUrl;
           urlInput.value = safeUrl;
-          update();
+          save("quickLinks", links);
+          renderQuickLinks();
+        }
+
+        nameInput.addEventListener("change", updateName);
+        urlInput.addEventListener("change", updateUrl);
+
+        remove.addEventListener("click", () => {
+          const links = getList("quickLinks");
+          links.splice(index, 1);
+          save("quickLinks", links);
+          renderEditor();
+          renderQuickLinks();
         });
 
-        deleteButton.addEventListener("click", () => {
-          const entries = getList(key);
-          entries.splice(index, 1);
-          save(key, entries);
-          renderEditor(key, containerSelector, label);
-          if (key === "quickLinks") renderQuickLinks();
-          if (key === "aiLinks") renderAILinks();
-        });
-
+        row.append(nameInput, urlInput, remove);
         container.append(row);
       });
     }
 
-    function addEntry(key, name, url, containerSelector, label) {
-      const entries = getList(key);
-      entries.push({ name, url });
-      save(key, entries);
-      renderEditor(key, containerSelector, label);
-      if (key === "quickLinks") renderQuickLinks();
-      if (key === "aiLinks") renderAILinks();
-      const inputs = $(containerSelector).lastElementChild?.querySelectorAll("input");
-      inputs?.[0]?.focus();
-    }
-
     function applyCustomization() {
       const title = load("title", DEFAULTS.title);
-      const color = load("titleColor", DEFAULTS.titleColor);
-      const accent = load("accentColor", DEFAULTS.accentColor);
+      const titleColor = load("titleColor", DEFAULTS.titleColor);
+      const accentColor = load("accentColor", DEFAULTS.accentColor);
       const font = load("titleFont", DEFAULTS.titleFont);
 
       $("#siteTitle").textContent = title;
       $("#brandName").textContent = title;
-      document.documentElement.style.setProperty("--title-color", color);
-      document.documentElement.style.setProperty("--accent", accent);
-      document.documentElement.style.setProperty("--accent-strong", accent);
+
+      document.documentElement.style.setProperty("--title-color", titleColor);
+      document.documentElement.style.setProperty("--accent", accentColor);
+      document.documentElement.style.setProperty("--accent-strong", accentColor);
       document.documentElement.style.setProperty(
         "--title-font",
         font === "system" ? "inherit" : `"${font}", sans-serif`
       );
 
       $("#titleText").value = title;
-      $("#titleColor").value = color;
-      $("#accentColor").value = accent;
+      $("#titleColor").value = titleColor;
+      $("#accentColor").value = accentColor;
       $("#titleFont").value = font;
     }
 
     const engine = $("#engine");
     const settingsEngine = $("#settingsEngine");
-    const savedEngine = load("engine", DEFAULTS.engine);
-    engine.value = searchUrls[savedEngine] ? savedEngine : DEFAULTS.engine;
+    const storedEngine = load("engine", DEFAULTS.engine);
+    engine.value = searchUrls[storedEngine] ? storedEngine : DEFAULTS.engine;
     settingsEngine.value = engine.value;
 
     engine.addEventListener("change", () => {
@@ -464,13 +489,22 @@
       event.preventDefault();
       const query = $("#query").value.trim();
       if (!query) return;
-      window.location.href = (searchUrls[engine.value] || searchUrls.duckduckgo)(query);
+
+      const makeSearchUrl = searchUrls[engine.value] || searchUrls.duckduckgo;
+      window.location.href = makeSearchUrl(query);
+    });
+
+    $("#settingsAI").addEventListener("change", event => {
+      save("ai", event.target.value);
+      renderAIButton();
     });
 
     $("#bookmarkForm").addEventListener("submit", event => {
       event.preventDefault();
+
       const name = $("#bookmarkName").value.trim();
       const url = validWebUrl($("#bookmarkUrl").value);
+
       if (!url) {
         alert("Enter a valid URL beginning with https:// or http://");
         return;
@@ -478,42 +512,58 @@
 
       const bookmarks = getList("bookmarks");
       bookmarks.push({ name, url });
+
       if (save("bookmarks", bookmarks)) {
         $("#bookmarkForm").reset();
         renderBookmarks();
       }
     });
 
-    $("#addAI").addEventListener("click", () => {
-      addEntry("aiLinks", "New AI", "https://example.com/", "#aiEditorList", "AI link");
-    });
-
     $("#addQuickLink").addEventListener("click", () => {
-      addEntry("quickLinks", "New link", "https://example.com/", "#quickEditorList", "Quick link");
+      const links = getList("quickLinks");
+      links.push({ name: "New link", url: "https://example.com/" });
+      save("quickLinks", links);
+      renderEditor();
+      renderQuickLinks();
     });
 
-    $("#openSidebar").addEventListener("click", () => $("#sidebar").classList.add("sidebar-open"));
-    $("#closeSidebar").addEventListener("click", () => $("#sidebar").classList.remove("sidebar-open"));
+    $("#openSidebar").addEventListener("click", () => {
+      $("#sidebar").classList.add("sidebar-open");
+    });
+
+    $("#closeSidebar").addEventListener("click", () => {
+      $("#sidebar").classList.remove("sidebar-open");
+    });
 
     const dialog = $("#settingsDialog");
+
     $("#openSettings").addEventListener("click", () => dialog.showModal());
     $("#closeSettings").addEventListener("click", () => dialog.close());
+
     dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();
     });
 
-    function updateTitleSetting(key, value) {
+    function saveCustomization(key, value) {
       save(key, value);
       applyCustomization();
     }
 
     $("#titleText").addEventListener("input", event => {
-      const value = event.target.value.trim() || DEFAULTS.title;
-      updateTitleSetting("title", value);
+      saveCustomization("title", event.target.value.trim() || DEFAULTS.title);
     });
-    $("#titleColor").addEventListener("input", event => updateTitleSetting("titleColor", event.target.value));
-    $("#accentColor").addEventListener("input", event => updateTitleSetting("accentColor", event.target.value));
-    $("#titleFont").addEventListener("change", event => updateTitleSetting("titleFont", event.target.value));
+
+    $("#titleColor").addEventListener("input", event => {
+      saveCustomization("titleColor", event.target.value);
+    });
+
+    $("#accentColor").addEventListener("input", event => {
+      saveCustomization("accentColor", event.target.value);
+    });
+
+    $("#titleFont").addEventListener("change", event => {
+      saveCustomization("titleFont", event.target.value);
+    });
 
     function applyBackground(dataUrl, type) {
       document.body.style.backgroundImage = "";
@@ -536,6 +586,7 @@
     $("#backgroundFile").addEventListener("change", event => {
       const file = event.target.files[0];
       if (!file) return;
+
       if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) {
         alert("Choose an image, GIF, or video file.");
         event.target.value = "";
@@ -543,10 +594,15 @@
       }
 
       const reader = new FileReader();
+
       reader.onload = () => {
         const background = { dataUrl: reader.result, type: file.type };
-        if (save("background", background)) applyBackground(background.dataUrl, background.type);
+
+        if (save("background", background)) {
+          applyBackground(background.dataUrl, background.type);
+        }
       };
+
       reader.onerror = () => alert("Could not read that background file.");
       reader.readAsDataURL(file);
     });
@@ -559,19 +615,20 @@
     });
 
     $("#resetAll").addEventListener("click", () => {
-      if (!confirm("Reset all custom settings, bookmarks, links, and background?")) return;
+      if (!confirm("Reset all settings, bookmarks, quick links, and background?")) return;
+
       Object.keys(localStorage)
         .filter(key => key.startsWith("duckweb-"))
         .forEach(key => localStorage.removeItem(key));
+
       location.reload();
     });
 
-    applyCustomization();
     renderBookmarks();
     renderQuickLinks();
-    renderAILinks();
-    renderEditor("quickLinks", "#quickEditorList", "Quick link");
-    renderEditor("aiLinks", "#aiEditorList", "AI link");
+    renderEditor();
+    renderAIButton();
+    applyCustomization();
 
     const savedBackground = load("background", null);
     if (savedBackground?.dataUrl && savedBackground?.type) {
