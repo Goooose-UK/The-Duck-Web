@@ -85,8 +85,6 @@ button, select { cursor: pointer; }
   text-decoration: none;
 }
 
-.brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
 .brand-mark {
   display: grid;
   width: 34px;
@@ -364,8 +362,7 @@ button, select { cursor: pointer; }
 
 .search-button:hover { background: var(--accent-strong); }
 
-.ai-section,
-.quick-links { margin-top: 38px; }
+.ai-section, .quick-links { margin-top: 38px; }
 
 .section-heading {
   display: flex;
@@ -377,13 +374,13 @@ button, select { cursor: pointer; }
 .section-heading h2 { margin: 0; font-size: .98rem; font-weight: 650; }
 .section-heading > span { color: var(--muted); font-size: .76rem; }
 
-.ai-link-list { display: flex; flex-wrap: wrap; gap: 10px; }
-
 .ai-button {
   display: flex;
-  min-width: 205px;
+  width: min(100%, 300px);
+  min-height: 60px;
   align-items: center;
   gap: 11px;
+  margin: 0 auto;
   padding: 10px 13px;
   color: var(--text);
   text-align: left;
@@ -418,13 +415,15 @@ button, select { cursor: pointer; }
 .ai-button .arrow { margin-left: auto; color: #96a1b4; }
 
 .quick-link-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 11px;
 }
 
 .quick-link {
   display: flex;
+  width: min(100%, 225px);
   min-width: 0;
   align-items: center;
   gap: 10px;
@@ -456,6 +455,7 @@ button, select { cursor: pointer; }
   font-weight: 800;
 }
 
+.quick-link-description { min-width: 0; }
 .quick-link strong, .quick-link small { display: block; }
 .quick-link strong { overflow: hidden; font-size: .78rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .quick-link small { margin-top: 2px; color: var(--muted); font-size: .68rem; }
@@ -478,11 +478,7 @@ footer {
   gap: 15px;
 }
 
-.credit-links a {
-  color: #aab4c5;
-  text-decoration: none;
-}
-
+.credit-links a { color: #aab4c5; text-decoration: none; }
 .credit-links a:hover { color: var(--accent-strong); }
 
 .button {
@@ -655,6 +651,7 @@ footer {
   border: 1px solid rgba(255, 120, 120, .25);
   border-radius: 8px;
   font-size: .8rem;
+  cursor: pointer;
 }
 
 .reset-button:hover { background: rgba(210, 70, 70, .2); }
@@ -676,11 +673,11 @@ footer {
   .search-form input { flex-basis: calc(100% - 42px); }
   .search-form select, .search-button { flex: 1; }
 
-  .quick-link-grid { grid-template-columns: 1fr; }
-  .ai-link-list { display: grid; }
-  .ai-button { width: 100%; }
-  .settings-fab { right: 15px; bottom: 15px; }
+  .quick-link-grid { flex-direction: column; align-items: center; }
+  .quick-link { width: min(100%, 320px); }
+  .ai-button { width: min(100%, 320px); }
 
+  .settings-fab { right: 15px; bottom: 15px; }
   .setting { grid-template-columns: 1fr; }
   .setting > select { max-width: none; }
   .editor-row { grid-template-columns: 1fr 1fr 32px; }
